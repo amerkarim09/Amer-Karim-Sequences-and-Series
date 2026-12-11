@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-sequences",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sequences and series: arithmetic and geometric terms, sums, the infinite sum and which term a value is, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

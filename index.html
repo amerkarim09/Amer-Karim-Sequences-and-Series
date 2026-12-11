@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Sequences and Series</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+.terms{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#f0f7fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Sequences and Series</h1>
+  <p>المتتابعات الحسابية والهندسية: الحد النوني، مجموع أول n حد، والمجموع اللانهائي</p>
+</header>
+<main>
+<section>
+  <h2>1) متتابعة حسابية</h2>
+  <div class="grid">
+    <div><label for="a1">الحد الأول a₁</label><input id="a1" value="3"></div>
+    <div><label for="d">الفرق المشترك d</label><input id="d" value="4"></div>
+    <div><label for="n1">عدد الحدود n</label><input id="n1" value="10"></div>
+  </div>
+  <p class="hint">aₙ = a₁ + (n−1)d، والمجموع Sₙ = n/2 (2a₁ + (n−1)d).</p>
+  <p style="margin-top:12px"><button onclick="runArith()">احسب</button></p>
+  <div id="aout"></div>
+</section>
+
+<section>
+  <h2>2) متتابعة هندسية</h2>
+  <div class="grid">
+    <div><label for="g1">الحد الأول a₁</label><input id="g1" value="2"></div>
+    <div><label for="r">النسبة r</label><input id="r" value="3"></div>
+    <div><label for="n2">عدد الحدود n</label><input id="n2" value="5"></div>
+  </div>
+  <p class="hint">aₙ = a₁ r^(n−1)، والمجموع Sₙ = a₁(rⁿ−1)/(r−1)، واللانهائي S = a₁/(1−r) لما |r| &lt; 1.</p>
+  <p style="margin-top:12px"><button onclick="runGeom()">احسب</button></p>
+  <div id="gout"></div>
+</section>
+
+<section>
+  <h2>3) الحد ده رقم كام؟</h2>
+  <div class="grid">
+    <div><label for="t1">الحد الأول</label><input id="t1" value="3"></div>
+    <div><label for="tstep">الفرق أو النسبة</label><input id="tstep" value="4"></div>
+    <div><label for="tval">القيمة</label><input id="tval" value="39"></div>
+    <div><label for="tkind">النوع</label><select id="tkind"><option value="arithmetic">حسابية</option><option value="geometric">هندسية</option></select></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runWhich()">احسب</button></p>
+  <div id="tout"></div>
+</section>
+
+<section>
+  <h2>4) الوسط الحسابي والهندسي</h2>
+  <div class="grid">
+    <div><label for="ma">العدد الأول</label><input id="ma" value="4"></div>
+    <div><label for="mb">العدد الثاني</label><input id="mb" value="9"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runMeans()">احسب</button></p>
+  <div id="mout"></div>
+</section>
+<footer>Amer Karim · المتتابعات والمتسلسلات · الحدود بالترتيب من 1</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runArith() {
+  try {
+    var terms = Sequences.firstTerms('arithmetic', v('a1'), v('d'), Math.min(Number(v('n1')), 10));
+    show('aout', [row('الحد النوني aₙ', num(Sequences.arithmeticNth(v('a1'), v('d'), v('n1')))), row('المجموع Sₙ', num(Sequences.arithmeticSum(v('a1'), v('d'), v('n1'))))]);
+    document.getElementById('aout').innerHTML += '<div class="terms">' + terms.join(', ') + (Number(v('n1')) > 10 ? ', ...' : '') + '</div>';
+  } catch (e) { fail('aout', e); }
+}
+
+function runGeom() {
+  try {
+    var terms = Sequences.firstTerms('geometric', v('g1'), v('r'), Math.min(Number(v('n2')), 10));
+    var rows = [row('الحد النوني aₙ', num(Sequences.geometricNth(v('g1'), v('r'), v('n2')))), row('المجموع Sₙ', num(Sequences.geometricSum(v('g1'), v('r'), v('n2'))))];
+    try { rows.push(row('المجموع اللانهائي', num(Sequences.infiniteSum(v('g1'), v('r'))))); } catch (e) { rows.push(row('المجموع اللانهائي', e.message)); }
+    show('gout', rows);
+    document.getElementById('gout').innerHTML += '<div class="terms">' + terms.join(', ') + (Number(v('n2')) > 10 ? ', ...' : '') + '</div>';
+  } catch (e) { fail('gout', e); }
+}
+
+function runWhich() {
+  try {
+    var kind = v('tkind');
+    var n = kind === 'geometric'
+      ? Sequences.geometricWhichTerm(v('t1'), v('tstep'), v('tval'))
+      : Sequences.arithmeticWhichTerm(v('t1'), v('tstep'), v('tval'));
+    show('tout', [row('الترتيب', n === null ? 'القيمة دي مش من حدود المتتابعة' : 'الحد رقم ' + n)]);
+  } catch (e) { fail('tout', e); }
+}
+
+function runMeans() {
+  try {
+    show('mout', [row('الوسط الحسابي', num(Sequences.arithmeticMean(v('ma'), v('mb')))), row('الوسط الهندسي', num(Sequences.geometricMean(v('ma'), v('mb'))))]);
+  } catch (e) { fail('mout', e); }
+}
+</script>
+</html>
